@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0.000 0.000 512.000 512.000" width="512.000" height="512.000" role="img" aria-labelledby="title desc">
+<title id="title">Orquesta</title>
+<desc id="desc">Ícono oficial de Orquesta, versión 2A.</desc>
+<path d="M 204.202 449.176 A 200.000 200.000 0 1 1 386.272 104.246" fill="none" stroke="#111827" stroke-width="23.429" stroke-linecap="round"/>
+<path d="M 407.754 125.728 A 200.000 200.000 0 0 1 451.622 214.383" fill="none" stroke="#2563EB" stroke-width="23.429" stroke-linecap="round"/>
+<path d="M 451.622 297.617 A 200.000 200.000 0 0 1 287.321 453.532" fill="none" stroke="#2563EB" stroke-width="23.429" stroke-linecap="round"/>
+<circle cx="245.533" cy="455.726" r="23.214" fill="#111827"/>
+<circle cx="456.000" cy="256.000" r="23.214" fill="#F59E0B"/>
+</svg>

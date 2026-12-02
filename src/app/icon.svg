@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0.000 0.000 512.000 512.000" width="512.000" height="512.000" role="img" aria-labelledby="title desc">
+<title id="title">Orquesta</title>
+<desc id="desc">Avatar oficial de Orquesta sobre carbón, versión 2A.</desc>
+<rect width="512.0" height="512.0" rx="112.500" fill="#111827"/>
+<path d="M 204.202 449.176 A 200.000 200.000 0 1 1 386.272 104.246" fill="none" stroke="#F8FAFC" stroke-width="23.429" stroke-linecap="round"/>
+<path d="M 407.754 125.728 A 200.000 200.000 0 0 1 451.622 214.383" fill="none" stroke="#3B82F6" stroke-width="23.429" stroke-linecap="round"/>
+<path d="M 451.622 297.617 A 200.000 200.000 0 0 1 287.321 453.532" fill="none" stroke="#3B82F6" stroke-width="23.429" stroke-linecap="round"/>
+<circle cx="245.533" cy="455.726" r="23.214" fill="#F8FAFC"/>
+<circle cx="456.000" cy="256.000" r="23.214" fill="#F59E0B"/>
+</svg>

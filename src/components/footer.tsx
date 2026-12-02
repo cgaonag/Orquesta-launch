@@ -1,0 +1,46 @@
+import { Logo } from "@/components/logo";
+
+const LINKS = [
+  { href: "#que-resuelve", label: "Qué resuelve" },
+  { href: "#como-funciona", label: "Cómo funciona" },
+  { href: "#acceso-anticipado", label: "Acceso anticipado" },
+];
+
+export function Footer() {
+  return (
+    <footer className="bg-ink text-white">
+      <div className="mx-auto flex max-w-6xl flex-col gap-10 px-5 py-12 sm:px-8 sm:py-14">
+        <div className="flex flex-col justify-between gap-8 sm:flex-row sm:items-start">
+          <div className="max-w-md">
+            <Logo variant="dark" className="h-8" />
+            <p className="mt-5 text-base font-medium text-white">
+              Tú vendes. Orquesta opera tu cartera.
+            </p>
+            <p className="mt-1 text-sm text-[#CBD5E1]">
+              El centro de mando de tu despacho de seguros.
+            </p>
+          </div>
+          <div className="flex flex-col gap-6 sm:items-end">
+            <nav className="flex flex-wrap gap-x-5 gap-y-2" aria-label="Pie de página">
+              {LINKS.map((link) => (
+                <a key={link.href} href={link.href} className="text-sm text-[#CBD5E1] hover:text-white">
+                  {link.label}
+                </a>
+              ))}
+            </nav>
+            <p className="text-sm text-[#CBD5E1] sm:text-right">
+              <a className="font-medium text-white hover:underline" href="mailto:hola@orquesta.mx">
+                hola@orquesta.mx
+              </a>
+              <span className="mt-1 block">Ciudad de México</span>
+            </p>
+          </div>
+        </div>
+        <div className="flex flex-col gap-2 border-t border-white/10 pt-6 text-xs leading-5 text-[#94A3B8] sm:flex-row sm:items-center sm:justify-between">
+          <p>© 2026 Orquesta. Todos los derechos reservados.</p>
+          <p>Las cifras del tablero de esta página son datos de ejemplo.</p>
+        </div>
+      </div>
+    </footer>
+  );
+}

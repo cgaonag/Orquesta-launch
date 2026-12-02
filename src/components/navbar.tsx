@@ -1,0 +1,93 @@
+"use client";
+
+import { useEffect, useState } from "react";
+
+import { Logo } from "@/components/logo";
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+
+const LINKS = [
+  { href: "#que-resuelve", label: "Qué resuelve" },
+  { href: "#como-funciona", label: "Cómo funciona" },
+  { href: "#acceso-anticipado", label: "Acceso anticipado" },
+];
+
+export function Navbar() {
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (!open) return;
+    function onKey(event: KeyboardEvent) {
+      if (event.key === "Escape") setOpen(false);
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  return (
+    <header className="sticky top-0 z-40 border-b border-line/80 bg-white/90 backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
+        <a href="#inicio" className="shrink-0 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2" onClick={() => setOpen(false)}>
+          <Logo className="h-7 sm:h-8" />
+        </a>
+
+        <nav className="hidden items-center gap-8 md:flex" aria-label="Secciones">
+          {LINKS.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              className="text-sm font-medium text-ink-soft transition-colors hover:text-ink"
+            >
+              {link.label}
+            </a>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-2">
+          <Button asChild size="sm" className="hidden sm:inline-flex">
+            <a href="#acceso-anticipado">Unirme a la lista de espera</a>
+          </Button>
+          <Button asChild size="sm" className="sm:hidden">
+            <a href="#acceso-anticipado" onClick={() => setOpen(false)}>
+              Unirme
+            </a>
+          </Button>
+          <button
+            type="button"
+            className="inline-flex size-10 items-center justify-center rounded-lg text-ink hover:bg-ice focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt md:hidden"
+            aria-expanded={open}
+            aria-controls="menu-movil"
+            onClick={() => setOpen((value) => !value)}
+          >
+            <span className="sr-only">{open ? "Cerrar menú" : "Abrir menú"}</span>
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              {open ? (
+                <path d="M5 5l10 10M15 5 5 15" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+              ) : (
+                <path d="M3.5 5.5h13M3.5 10h13M3.5 14.5h13" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+              )}
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div
+        id="menu-movil"
+        className={cn("border-t border-line bg-white md:hidden", open ? "block" : "hidden")}
+      >
+        <nav className="mx-auto flex max-w-6xl flex-col px-5 py-3" aria-label="Secciones">
+          {LINKS.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              className="rounded-lg px-2 py-3 text-base font-medium text-ink hover:bg-ice"
+              onClick={() => setOpen(false)}
+            >
+              {link.label}
+            </a>
+          ))}
+        </nav>
+      </div>
+    </header>
+  );
+}
