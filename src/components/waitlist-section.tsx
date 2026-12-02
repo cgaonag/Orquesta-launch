@@ -17,7 +17,7 @@ export function WaitlistSection() {
           <ul className="mt-8 space-y-4 text-sm leading-6 text-ink-soft">
             <li className="flex gap-3">
               <Step n="1" />
-              <span>Dejas tu correo y, si quieres, tu WhatsApp y el tamaño de cartera.</span>
+              <span>Dejas tu correo y, si quieres, tu WhatsApp, qué CRM utilizas y el tamaño de cartera.</span>
             </li>
             <li className="flex gap-3">
               <Step n="2" />

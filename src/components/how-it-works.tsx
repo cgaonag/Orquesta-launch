@@ -12,7 +12,7 @@ const STEPS = [
   {
     index: "03",
     title: "Recibes alertas claras y decides sin perseguir archivos",
-    body: "Ves lo vencido, lo que vence en 30 días y las renovaciones que sí merecen una llamada. Tú decides; la talacha ya está hecha.",
+    body: "Ves lo vencido, lo que vence en 30 días y las renovaciones que sí merecen una llamada. Tú decides; el trabajo manual ya está hecho.",
   },
 ];
 

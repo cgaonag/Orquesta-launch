@@ -32,7 +32,7 @@ npm start
 | `WAITLIST_NOTIFY_EMAIL` | Quién recibe el aviso. Opcional. Hay que poner las dos variables de Resend. |
 | `WAITLIST_FROM_EMAIL` | Remitente. Si no verificas un dominio, usa `Orquesta <onboarding@resend.dev>`. |
 
-`POST /api/waitlist` valida nombre y correo, trae un campo honeypot (`orq_hp`) y, si el correo ya existe, actualiza WhatsApp o cartera en lugar de duplicar el registro.
+`POST /api/waitlist` valida nombre y correo, trae un campo honeypot (`orq_hp`) y, si el correo ya existe, actualiza WhatsApp, CRM o cartera en lugar de duplicar el registro. El CRM viaja en `crm` (texto opcional, hasta 80 caracteres): se guarda en el NDJSON, se incluye en el JSON del webhook y aparece en el correo de Resend.
 
 ## Desplegar en Vercel
 
@@ -42,7 +42,7 @@ npm start
 
 ## Google Sheets en dos minutos
 
-1. Crea una hoja con la pestaña `Leads` y estos encabezados en la fila 1: `Fecha`, `Nombre`, `Correo`, `WhatsApp`, `Cartera`, `Origen`, `Estado`.
+1. Crea una hoja con la pestaña `Leads` y estos encabezados en la fila 1: `Fecha`, `Nombre`, `Correo`, `WhatsApp`, `CRM`, `Cartera`, `Origen`, `Estado`.
 2. **Extensiones → Apps Script**, pega esto y guarda:
 
 ```javascript
@@ -55,6 +55,7 @@ function doPost(e) {
     lead.nombre || "",
     lead.email || "",
     lead.whatsapp || "",
+    lead.crm || "",
     lead.carteraLabel || lead.cartera || "",
     lead.source || "",
     body.status || "",
@@ -87,6 +88,6 @@ cp .env.example .env.local
 npm run dev
 ```
 
-The waitlist works out of the box. Leads are appended to `data/waitlist.ndjson`, or `/tmp/orquesta-waitlist.ndjson` when the filesystem is read-only.
+The waitlist works out of the box. Leads are appended to `data/waitlist.ndjson`, or `/tmp/orquesta-waitlist.ndjson` when the filesystem is read-only. The optional `crm` field (what CRM the agency uses, max 80 characters) is stored with the lead, forwarded on the webhook payload, and included in the Resend notification.
 
 Set `WAITLIST_WEBHOOK_URL` to forward each lead as JSON (Google Apps Script, Zapier, or Make). Set `RESEND_API_KEY` and `WAITLIST_NOTIFY_EMAIL` to also email yourself. Deploy on Vercel as a normal Next.js app and add the same variables there. The Apps Script above is the two-minute path into Google Sheets: deploy it as a web app anyone can call, then paste the `/exec` URL into `WAITLIST_WEBHOOK_URL`.

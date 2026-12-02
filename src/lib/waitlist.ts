@@ -15,6 +15,7 @@ export type WaitlistInput = {
   email: string;
   whatsapp: string | null;
   cartera: Cartera | null;
+  crm: string | null;
 };
 
 export type Lead = WaitlistInput & {
@@ -24,7 +25,7 @@ export type Lead = WaitlistInput & {
 };
 
 export type FieldErrors = Partial<
-  Record<"nombre" | "email" | "whatsapp" | "cartera", string>
+  Record<"nombre" | "email" | "whatsapp" | "cartera" | "crm", string>
 >;
 
 const EMAIL =
@@ -75,6 +76,7 @@ export function validateWaitlist(raw: unknown):
   const email = cleanText(body.email).toLowerCase();
   const whatsappRaw = cleanText(body.whatsapp);
   const carteraRaw = cleanText(body.cartera);
+  const crm = cleanText(body.crm);
   const errors: FieldErrors = {};
 
   if (source === "form" && !nombre) {
@@ -97,6 +99,10 @@ export function validateWaitlist(raw: unknown):
     } else {
       whatsapp = compact;
     }
+  }
+
+  if (crm.length > 80) {
+    errors.crm = "Ese nombre de CRM es demasiado largo.";
   }
 
   let cartera: Cartera | null = null;
@@ -125,6 +131,7 @@ export function validateWaitlist(raw: unknown):
       email,
       whatsapp,
       cartera,
+      crm: crm || null,
     },
   };
 }

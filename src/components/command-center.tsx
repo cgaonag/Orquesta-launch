@@ -34,7 +34,7 @@ const POLICIES: Policy[] = [
     ramo: "Autos flotilla",
     estado: "vencida",
     prima: 186400,
-    nota: "Recibo vencido hace 18 días. En Qualitas sigue vigente y en Miurabox aparece al corriente.",
+    nota: "Recibo vencido hace 18 días. En Qualitas sigue vigente y en tu CRM aparece al corriente.",
   },
   {
     id: "chb",

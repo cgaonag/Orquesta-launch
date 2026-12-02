@@ -91,6 +91,10 @@ function mergeLead(existing: Lead, incoming: WaitlistInput, now: string): {
     next.cartera = incoming.cartera;
     changed = true;
   }
+  if (incoming.crm && incoming.crm !== existing.crm) {
+    next.crm = incoming.crm;
+    changed = true;
+  }
 
   return changed ? { lead: next, changed: true } : { lead: existing, changed: false };
 }
@@ -181,6 +185,7 @@ export async function forwardLead(result: PersistResult): Promise<void> {
       `Nombre: ${lead.nombre ?? "—"}`,
       `Correo: ${lead.email}`,
       `WhatsApp: ${lead.whatsapp ?? "—"}`,
+      `CRM: ${lead.crm ?? "—"}`,
       `Cartera: ${carteraLabel(lead.cartera) || "—"}`,
       `Origen: ${lead.source}`,
       `Fecha: ${lead.updatedAt}`,

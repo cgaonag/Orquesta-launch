@@ -57,6 +57,7 @@ export function WaitlistForm({ variant }: { variant: "inline" | "full" }) {
   const [nombre, setNombre] = useState("");
   const [emailOverride, setEmailOverride] = useState<string | null>(null);
   const [whatsapp, setWhatsapp] = useState("");
+  const [crm, setCrm] = useState("");
   const [cartera, setCartera] = useState("");
   const [errors, setErrors] = useState<FieldErrors>({});
   const [state, setState] = useState<FormState>({ kind: "idle" });
@@ -76,6 +77,7 @@ export function WaitlistForm({ variant }: { variant: "inline" | "full" }) {
       nombre: variant === "full" ? nombre : "",
       email,
       whatsapp: variant === "full" ? whatsapp : "",
+      crm: variant === "full" ? crm : "",
       cartera: variant === "full" ? cartera : "",
       orq_hp: honeypot,
     };
@@ -164,6 +166,7 @@ export function WaitlistForm({ variant }: { variant: "inline" | "full" }) {
   const nombreId = `${baseId}-nombre`;
   const emailId = `${baseId}-email`;
   const whatsappId = `${baseId}-whatsapp`;
+  const crmId = `${baseId}-crm`;
   const carteraId = `${baseId}-cartera`;
 
   return (
@@ -240,6 +243,23 @@ export function WaitlistForm({ variant }: { variant: "inline" | "full" }) {
 
         {variant === "full" ? (
           <>
+            <div className="grid gap-1.5">
+              <Label htmlFor={crmId}>
+                ¿Qué CRM utilizas? <span className="font-normal text-muted">opcional</span>
+              </Label>
+              <Input
+                id={crmId}
+                name="crm"
+                autoComplete="off"
+                placeholder="Ej. SICAS, ClickSeguros, Excel, sistema propio u otro"
+                value={crm}
+                maxLength={80}
+                aria-invalid={Boolean(errors.crm)}
+                aria-describedby={errors.crm ? `${crmId}-error` : undefined}
+                onChange={(event) => setCrm(event.target.value)}
+              />
+              <FieldError id={`${crmId}-error`} message={errors.crm} />
+            </div>
             <div className="grid gap-1.5 sm:grid-cols-2 sm:gap-4">
               <div className="grid gap-1.5">
                 <Label htmlFor={whatsappId}>WhatsApp <span className="font-normal text-muted">opcional</span></Label>
@@ -303,12 +323,12 @@ export function WaitlistForm({ variant }: { variant: "inline" | "full" }) {
         ) : null}
       </div>
 
-      {state.kind === "error" && !errors.email && !errors.nombre && !errors.whatsapp && !errors.cartera ? (
+      {state.kind === "error" && !errors.email && !errors.nombre && !errors.whatsapp && !errors.cartera && !errors.crm ? (
         <p className="mt-3 text-sm text-danger" role="alert">
           {state.message}
         </p>
       ) : null}
-      {state.kind === "error" && (errors.email || errors.nombre || errors.whatsapp || errors.cartera) ? (
+      {state.kind === "error" && (errors.email || errors.nombre || errors.whatsapp || errors.cartera || errors.crm) ? (
         <p className="sr-only" role="alert">
           {state.message}
         </p>

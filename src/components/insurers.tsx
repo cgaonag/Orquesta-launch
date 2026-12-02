@@ -15,7 +15,7 @@ export function Insurers() {
           ))}
         </ul>
         <p className="mt-3 text-center text-sm text-muted">
-          y el CRM de tu despacho, como Miurabox.
+          y el CRM de cartera de tu despacho.
         </p>
       </div>
     </section>

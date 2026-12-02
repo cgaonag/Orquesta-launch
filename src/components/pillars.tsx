@@ -1,7 +1,7 @@
 const PILLARS = [
   {
     index: "01",
-    title: "Conciliación de portales sin talacha",
+    title: "Conciliación de portales sin trabajo manual",
     before: "Entras a cada portal y cruzas póliza por póliza contra el CRM.",
     after:
       "Cruza tus portales de aseguradoras contra tu CRM para detectar pólizas faltantes o diferencias de porcentaje.",
@@ -36,7 +36,7 @@ export function Pillars() {
         <div className="max-w-2xl">
           <p className="text-sm font-semibold text-cobalt">Qué resuelve</p>
           <h2 className="mt-3 text-balance text-3xl font-semibold tracking-[-0.03em] text-ink sm:text-4xl">
-            De la talacha al centro de mando
+            Del trabajo manual al centro de mando
           </h2>
           <p className="mt-4 text-base leading-7 text-muted sm:text-[17px]">
             Diez portales, un CRM y una hoja de cálculo. Orquesta cruza la
