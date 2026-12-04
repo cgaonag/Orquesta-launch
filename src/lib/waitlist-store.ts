@@ -130,17 +130,45 @@ export function persistLead(input: WaitlistInput): Promise<PersistResult> {
 }
 
 async function postJson(url: string, payload: unknown): Promise<boolean> {
+  const body = JSON.stringify(payload);
+  const headers = { "Content-Type": "application/json" };
+  const signal = AbortSignal.timeout(8000);
+
   try {
-    const response = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-      signal: AbortSignal.timeout(8000),
-      redirect: "follow",
-    });
-    if (!response.ok) {
-      const detail = await response.text().catch(() => "");
-      console.error("[waitlist] webhook failed", response.status, detail.slice(0, 300));
+    // Apps Script answers /exec with a 302. Following that redirect turns the
+    // POST into a GET and drops the body, so the sheet never receives the lead.
+    let current = url;
+    let response: Response | null = null;
+
+    for (let hop = 0; hop < 5; hop += 1) {
+      response = await fetch(current, {
+        method: "POST",
+        headers,
+        body,
+        signal,
+        redirect: "manual",
+      });
+
+      if (response.status < 300 || response.status >= 400) break;
+
+      const location = response.headers.get("location");
+      if (!location) {
+        console.error(
+          "[waitlist] webhook redirect missing location",
+          response.status,
+        );
+        return false;
+      }
+      current = new URL(location, current).href;
+    }
+
+    if (!response?.ok) {
+      const detail = response ? await response.text().catch(() => "") : "";
+      console.error(
+        "[waitlist] webhook failed",
+        response?.status ?? 0,
+        detail.slice(0, 300),
+      );
       return false;
     }
     return true;
