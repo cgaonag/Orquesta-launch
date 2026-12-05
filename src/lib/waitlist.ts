@@ -22,6 +22,8 @@ export type Lead = WaitlistInput & {
   id: string;
   createdAt: string;
   updatedAt: string;
+  /** Set after the welcome email is accepted by Resend. */
+  welcomeSentAt?: string;
 };
 
 export type FieldErrors = Partial<

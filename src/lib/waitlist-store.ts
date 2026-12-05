@@ -129,6 +129,22 @@ export function persistLead(input: WaitlistInput): Promise<PersistResult> {
   });
 }
 
+export function markWelcomeSent(email: string): Promise<void> {
+  return enqueue(async () => {
+    const file = await resolveStorePath();
+    const leads = await readLeads(file);
+    const index = leads.findIndex((lead) => lead.email === email);
+    const current = index === -1 ? undefined : leads[index];
+    if (!current || current.welcomeSentAt) return;
+
+    leads[index] = {
+      ...current,
+      welcomeSentAt: new Date().toISOString(),
+    };
+    await writeLeads(file, leads);
+  });
+}
+
 async function postJson(url: string, payload: unknown): Promise<boolean> {
   const body = JSON.stringify(payload);
   const headers = { "Content-Type": "application/json" };
