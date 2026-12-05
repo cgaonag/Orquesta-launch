@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 
 import { validateWaitlist, waitlistMessage } from "@/lib/waitlist";
 import { forwardLead, forwardUnstoredLead, persistLead } from "@/lib/waitlist-store";
+import { sendWaitlistWelcome } from "@/lib/waitlist-welcome";
 
 const hits = new Map<string, number[]>();
 
@@ -71,6 +72,7 @@ export async function POST(request: Request) {
   try {
     const result = await persistLead(parsed.value);
     await forwardLead(result);
+    await sendWaitlistWelcome(result.lead);
     return NextResponse.json({
       ok: true,
       status: result.status,
