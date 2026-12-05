@@ -29,8 +29,8 @@ export function Footer() {
               ))}
             </nav>
             <p className="text-sm text-[#CBD5E1] sm:text-right">
-              <a className="font-medium text-white hover:underline" href="mailto:hola@orquesta.mx">
-                hola@orquesta.mx
+              <a className="font-medium text-white hover:underline" href="mailto:hola@getorquesta.com.mx">
+                hola@getorquesta.com.mx
               </a>
               <span className="mt-1 block">Ciudad de México</span>
             </p>
