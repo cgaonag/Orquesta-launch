@@ -5,7 +5,8 @@ import { Footer } from "@/components/footer";
 import { Navbar } from "@/components/navbar";
 
 const RESPONSABLE = "Carlos Gaona";
-const DOMICILIO = "Calle del Arco";
+const DOMICILIO =
+  "Calle del Arco 911, Col. Bosques de Linda Vista, C.P. 66473, San Nicolás de los Garza, Nuevo León, México";
 const ACTUALIZACION = "6 de diciembre de 2026";
 const CONTACTO = "hola@getorquesta.com.mx";
 

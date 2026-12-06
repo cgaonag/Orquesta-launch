@@ -27,7 +27,7 @@ npm start
 | Variable | Para qué |
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | URL pública, para los enlaces de Open Graph. |
-| `NEXT_PUBLIC_META_PIXEL_ID` | ID numérico del Píxel de Meta. Vacío: el píxel no se carga. Se incrusta al construir, así que hay que redeployar al cambiarlo. |
+| `NEXT_PUBLIC_META_PIXEL_ID` | ID numérico del Píxel de Meta. Si falta, se usa el ID por defecto de `src/lib/meta-pixel.ts`. Un valor numérico lo reemplaza. Se incrusta al construir. |
 | `WAITLIST_WEBHOOK_URL` | A dónde se manda cada lead en JSON. Opcional. |
 | `RESEND_API_KEY` | API key de Resend. Envía el correo de bienvenida al lead. Si falta, el registro igual se guarda y el salto queda en el log. |
 | `WAITLIST_NOTIFY_EMAIL` | Aviso interno opcional. Requiere `RESEND_API_KEY`. |
@@ -37,9 +37,9 @@ npm start
 
 ## Píxel de Meta
 
-El código base del píxel está en el sitio y no hace nada hasta que exista `NEXT_PUBLIC_META_PIXEL_ID`. Sin ese valor no se inserta el script y no hay solicitudes a Meta.
+El código base del píxel usa el ID por defecto de `src/lib/meta-pixel.ts`. `NEXT_PUBLIC_META_PIXEL_ID` lo reemplaza solo si trae un ID numérico.
 
-1. En Events Manager copia el ID numérico del píxel.
+1. Para usar otro píxel, copia su ID numérico en Events Manager.
 2. En Vercel: **Settings → Environment Variables**. Nombre: `NEXT_PUBLIC_META_PIXEL_ID`. Valor: ese ID. Márcalo para Production y, si quieres medirlo ahí, también para Preview.
 3. Redeploy. Las variables `NEXT_PUBLIC_` quedan fijas en el build.
 4. En local, pon la misma variable en `.env.local` y reinicia `npm run dev`.
@@ -120,4 +120,4 @@ npm run dev
 
 The waitlist works out of the box. Leads are appended to `data/waitlist.ndjson`, or `/tmp/orquesta-waitlist.ndjson` when the filesystem is read-only. The optional `crm` field (what CRM the agency uses, max 80 characters) is stored with the lead, forwarded on the webhook payload, and included in the optional internal Resend notice.
 
-Set `NEXT_PUBLIC_META_PIXEL_ID` to the numeric Meta Pixel ID to load the base code (`PageView` on load, `Lead` only after `POST /api/waitlist` succeeds). Leave it empty and the pixel does not load. The variable is inlined at build time; the only reader is `src/lib/meta-pixel.ts`. Set `WAITLIST_WEBHOOK_URL` to forward each lead as JSON (Google Apps Script, Zapier, or Make). Set `RESEND_API_KEY` to email each new lead a welcome message from `Orquesta <hola@getorquesta.com.mx>` after the lead is saved. A missing key or a Resend error is logged and the signup still succeeds. The welcome is sent once: the lead stores `welcomeSentAt`, and Resend dedupes for 24 hours with the idempotency key `waitlist-welcome/<email>`. The greeting uses the captured name (`Hola Ana María López:`) or `Hola:` when the form has no name. Set `WAITLIST_NOTIFY_EMAIL` as well if you also want an internal notice. `WAITLIST_FROM_EMAIL` only affects that internal notice. Deploy on Vercel as a normal Next.js app and add the same variables there. Verify `getorquesta.com.mx` in Resend so `hola@` can send. The Apps Script above is the two-minute path into Google Sheets: deploy it as a web app anyone can call, then paste the `/exec` URL into `WAITLIST_WEBHOOK_URL`.
+The Meta Pixel base code loads with the default ID in `src/lib/meta-pixel.ts` (`PageView` on load, `Lead` only after `POST /api/waitlist` succeeds). Set `NEXT_PUBLIC_META_PIXEL_ID` to a numeric ID to override that default. The variable is inlined at build time; the only reader is `src/lib/meta-pixel.ts`. Set `WAITLIST_WEBHOOK_URL` to forward each lead as JSON (Google Apps Script, Zapier, or Make). Set `RESEND_API_KEY` to email each new lead a welcome message from `Orquesta <hola@getorquesta.com.mx>` after the lead is saved. A missing key or a Resend error is logged and the signup still succeeds. The welcome is sent once: the lead stores `welcomeSentAt`, and Resend dedupes for 24 hours with the idempotency key `waitlist-welcome/<email>`. The greeting uses the captured name (`Hola Ana María López:`) or `Hola:` when the form has no name. Set `WAITLIST_NOTIFY_EMAIL` as well if you also want an internal notice. `WAITLIST_FROM_EMAIL` only affects that internal notice. Deploy on Vercel as a normal Next.js app and add the same variables there. Verify `getorquesta.com.mx` in Resend so `hola@` can send. The Apps Script above is the two-minute path into Google Sheets: deploy it as a web app anyone can call, then paste the `/exec` URL into `WAITLIST_WEBHOOK_URL`.

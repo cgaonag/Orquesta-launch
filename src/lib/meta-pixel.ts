@@ -1,14 +1,15 @@
 /**
  * Single configuration point for the Meta Pixel.
- * Set NEXT_PUBLIC_META_PIXEL_ID to the numeric ID from Events Manager.
- * An empty or non-numeric value keeps the pixel out of the page.
- * Next.js inlines this public variable at build time, so a change needs a new deploy.
+ * NEXT_PUBLIC_META_PIXEL_ID overrides the default when it is a numeric ID.
+ * Next.js inlines that public variable at build time, so a change needs a new deploy.
  */
-const rawPixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID ?? "";
+const DEFAULT_META_PIXEL_ID = "1153631647429153";
 
-export const META_PIXEL_ID = /^\d{5,20}$/.test(rawPixelId.trim())
-  ? rawPixelId.trim()
-  : "";
+const configuredPixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID ?? "";
+
+export const META_PIXEL_ID = /^\d{5,20}$/.test(configuredPixelId.trim())
+  ? configuredPixelId.trim()
+  : DEFAULT_META_PIXEL_ID;
 
 type MetaPixelFn = ((...args: unknown[]) => void) & {
   callMethod?: (...args: unknown[]) => void;
