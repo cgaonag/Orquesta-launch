@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 
+import { MetaPixel } from "@/components/meta-pixel";
+
 import "./globals.css";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -61,7 +63,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${jakarta.variable} ${inter.variable} ${jetbrains.variable} h-full scroll-smooth antialiased`}
       style={{ colorScheme: "light" }}
     >
-      <body className="min-h-full bg-white font-sans text-ink">{children}</body>
+      <body className="min-h-full bg-white font-sans text-ink">
+        {children}
+        <MetaPixel />
+      </body>
     </html>
   );
 }

@@ -5,6 +5,7 @@ import { useId, useState, useSyncExternalStore } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { trackMetaLead } from "@/lib/meta-pixel";
 import {
   CARTERA_OPTIONS,
   validateWaitlist,
@@ -121,6 +122,7 @@ export function WaitlistForm({ variant }: { variant: "inline" | "full" }) {
         return;
       }
       rememberEmail(parsed.value.email);
+      trackMetaLead();
       setState({
         kind: "success",
         status: data.status ?? "created",
@@ -334,9 +336,18 @@ export function WaitlistForm({ variant }: { variant: "inline" | "full" }) {
         </p>
       ) : null}
 
-      <p className={cn("text-sm leading-6 text-muted", variant === "full" ? "mt-4" : "mt-3")}>
-        Solo te escribiremos cuando el acceso anticipado esté listo. Sin spam.
-      </p>
+      <div className={cn("grid gap-2", variant === "full" ? "mt-4" : "mt-3")}>
+        <p className="text-sm leading-6 text-muted">
+          Solo te escribiremos cuando el acceso anticipado esté listo. Sin spam.
+        </p>
+        <p className="text-sm leading-6 text-muted">
+          Al enviar tus datos aceptas nuestro{" "}
+          <a href="/aviso-de-privacidad" className="font-semibold text-cobalt hover:underline">
+            Aviso de privacidad
+          </a>
+          .
+        </p>
+      </div>
     </form>
   );
 }
