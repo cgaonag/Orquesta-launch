@@ -4,8 +4,8 @@ import type { Metadata } from "next";
 import { Footer } from "@/components/footer";
 import { Navbar } from "@/components/navbar";
 
-const RESPONSABLE = "[NOMBRE O RAZÓN SOCIAL DEL RESPONSABLE]";
-const DOMICILIO = "[DOMICILIO]";
+const RESPONSABLE = "Carlos Gaona";
+const DOMICILIO = "Calle del Arco";
 const ACTUALIZACION = "6 de diciembre de 2026";
 const CONTACTO = "hola@getorquesta.com.mx";
 
@@ -70,9 +70,8 @@ export default function AvisoDePrivacidadPage() {
 
           <Section id="responsable" title="1. Identidad y domicilio del responsable">
             <p>
-              El responsable del tratamiento de tus datos personales es{" "}
-              <Pendiente>{RESPONSABLE}</Pendiente>, con domicilio en{" "}
-              <Pendiente>{DOMICILIO}</Pendiente>.
+              El responsable del tratamiento de tus datos personales es {RESPONSABLE}, con
+              domicilio en {DOMICILIO}.
             </p>
             <p>
               El servicio se ofrece bajo el nombre Orquesta, en el sitio
@@ -432,14 +431,6 @@ function Section({
       <h2 className="text-xl font-semibold tracking-tight text-ink">{title}</h2>
       {children}
     </section>
-  );
-}
-
-function Pendiente({ children }: { children: string }) {
-  return (
-    <mark className="box-decoration-clone rounded-sm bg-[#FEF3C7] px-0.5 font-medium text-ink">
-      {children}
-    </mark>
   );
 }
 
