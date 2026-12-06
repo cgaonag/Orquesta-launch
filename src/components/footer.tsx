@@ -1,3 +1,7 @@
+"use client";
+
+import { usePathname } from "next/navigation";
+
 import { Logo } from "@/components/logo";
 
 const LINKS = [
@@ -7,6 +11,9 @@ const LINKS = [
 ];
 
 export function Footer() {
+  const pathname = usePathname();
+  const onHome = pathname === "/";
+
   return (
     <footer className="bg-ink text-white">
       <div className="mx-auto flex max-w-6xl flex-col gap-10 px-5 py-12 sm:px-8 sm:py-14">
@@ -23,10 +30,21 @@ export function Footer() {
           <div className="flex flex-col gap-6 sm:items-end">
             <nav className="flex flex-wrap gap-x-5 gap-y-2" aria-label="Pie de página">
               {LINKS.map((link) => (
-                <a key={link.href} href={link.href} className="text-sm text-[#CBD5E1] hover:text-white">
+                <a
+                  key={link.href}
+                  href={onHome ? link.href : `/${link.href}`}
+                  className="text-sm text-[#CBD5E1] hover:text-white"
+                >
                   {link.label}
                 </a>
               ))}
+              <a
+                href="/aviso-de-privacidad"
+                aria-current={pathname === "/aviso-de-privacidad" ? "page" : undefined}
+                className="text-sm text-[#CBD5E1] hover:text-white"
+              >
+                Aviso de privacidad
+              </a>
             </nav>
             <p className="text-sm text-[#CBD5E1] sm:text-right">
               <a className="font-medium text-white hover:underline" href="mailto:hola@getorquesta.com.mx">
@@ -38,7 +56,7 @@ export function Footer() {
         </div>
         <div className="flex flex-col gap-2 border-t border-white/10 pt-6 text-xs leading-5 text-[#94A3B8] sm:flex-row sm:items-center sm:justify-between">
           <p>© 2026 Orquesta. Todos los derechos reservados.</p>
-          <p>Las cifras del tablero de esta página son datos de ejemplo.</p>
+          <p>Las cifras del tablero de la página de inicio son datos de ejemplo.</p>
         </div>
       </div>
     </footer>
