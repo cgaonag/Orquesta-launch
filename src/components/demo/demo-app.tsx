@@ -11,6 +11,7 @@ import { Logo } from "@/components/logo";
 import { ACCIONES, AGENT_RUNS, CARTERA, EXCEPCIONES, LIVE_RUNS, PROPUESTAS } from "@/lib/demo/data";
 import { NIVEL_LABEL } from "@/lib/demo/format";
 import { trackMetaDemoView } from "@/lib/meta-pixel";
+import { CTA_LABEL } from "@/lib/site";
 import type { AgentProposal, AgentRun, Excepcion, NivelAutonomia } from "@/lib/demo/types";
 import { cn } from "@/lib/utils";
 
@@ -210,7 +211,7 @@ export function DemoApp() {
               focusRing,
             )}
           >
-            Únete a la lista de espera
+            {CTA_LABEL}
           </Link>
         </div>
         <p className="flex items-center gap-1.5 px-4 pb-2.5 text-xs font-medium text-[#FBBF24]">
@@ -249,7 +250,7 @@ export function DemoApp() {
                 focusRing,
               )}
             >
-              Únete a la lista de espera
+              {CTA_LABEL}
             </Link>
             <p className="mt-3 text-[11px] leading-5 text-[#94A3B8]">
               Promotoría Alameda es un despacho ficticio. Ningún dato es de un cliente real.

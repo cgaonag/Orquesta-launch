@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { DemoPreview } from "@/components/demo-preview";
 import { Button } from "@/components/ui/button";
+import { CTA_LABEL } from "@/lib/site";
 
 export function ProductDemo() {
   return (
@@ -22,7 +23,7 @@ export function ProductDemo() {
               <Link href="/demo">Probar el demo</Link>
             </Button>
             <Button asChild variant="outline">
-              <a href="#acceso-anticipado">Unirme a la lista de espera</a>
+              <a href="#acceso-anticipado">{CTA_LABEL}</a>
             </Button>
           </div>
           <p className="mt-4 text-sm leading-6 text-muted">

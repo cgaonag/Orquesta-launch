@@ -1,31 +1,31 @@
 const PILLARS = [
   {
     index: "01",
-    title: "Conciliación de portales sin trabajo manual",
-    before: "Entras a cada portal y cruzas póliza por póliza contra el CRM.",
+    title: "Cobranza y seguimiento",
+    before: "Alguien persigue recibos y mensajes a mano.",
     after:
-      "Cruza tus portales de aseguradoras contra tu CRM para detectar pólizas faltantes o diferencias de porcentaje.",
+      "Los agentes de IA preparan la cobranza y el seguimiento. Tú apruebas lo que sale al cliente.",
   },
   {
     index: "02",
-    title: "Comisiones completas y auditadas",
-    before: "Una póliza en $0 puede quedarse así meses, y la comisión nunca aparece.",
+    title: "Emisión de pólizas",
+    before: "La emisión se queda repartida en correos y archivos.",
     after:
-      "Deja de perder visibilidad sobre pólizas en $0 o comisiones mal capturadas.",
+      "El trámite queda ordenado y lo que falta queda señalado, sin volver a armar el expediente.",
   },
   {
     index: "03",
-    title: "Cobranza y renovaciones al día",
-    before: "Lo vencido se nota cuando el cliente ya no contesta.",
+    title: "Conciliación de comisiones",
+    before: "Cruzas porcentajes a mano contra el estado de cuenta.",
     after:
-      "Visibilidad real de lo vencido, lo que vence en 30 días y las renovaciones próximas.",
+      "La comisión esperada y la pagada, sin IVA, quedan comparadas. Lo que no cuadra llega como excepción.",
   },
   {
     index: "04",
-    title: "Tablero ejecutivo listo en segundos",
-    before: "Para saber cómo va el despacho, alguien arma un Excel el domingo.",
+    title: "Renovaciones",
+    before: "Lo que vence se nota cuando ya es tarde para llamar.",
     after:
-      "KPIs claros de cartera, cobranza y retención para dirigir el despacho con datos reales.",
+      "Ves las renovaciones próximas y el equipo llama con el contexto ya armado.",
   },
 ];
 
@@ -39,8 +39,9 @@ export function Pillars() {
             Del trabajo manual al centro de mando
           </h2>
           <p className="mt-4 text-base leading-7 text-muted sm:text-[17px]">
-            Diez portales, un CRM y una hoja de cálculo. Orquesta cruza la
-            cartera para que el despacho se dirija con los números ya cuadrados.
+            Cobranza, emisión, conciliación, renovaciones y seguimiento. Los
+            agentes de IA se quedan con el trabajo operativo para que tu equipo
+            venda y atienda.
           </p>
         </div>
 

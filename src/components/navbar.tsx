@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 
 import { Logo } from "@/components/logo";
 import { Button } from "@/components/ui/button";
+import { CTA_LABEL } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const LINKS: { href: string; label: string; route?: boolean }[] = [
@@ -38,7 +39,7 @@ export function Navbar() {
     <header className="sticky top-0 z-40 border-b border-line/80 bg-white/90 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
         <a href={onHome ? "#inicio" : "/#inicio"} className="shrink-0 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2" onClick={() => setOpen(false)}>
-          <Logo className="h-7 sm:h-8" />
+          <Logo className="h-6 sm:h-8" />
         </a>
 
         <nav className="hidden items-center gap-8 md:flex" aria-label="Secciones">
@@ -66,11 +67,11 @@ export function Navbar() {
 
         <div className="flex items-center gap-2">
           <Button asChild size="sm" className="hidden sm:inline-flex">
-            <a href={onHome ? "#acceso-anticipado" : "/#acceso-anticipado"}>Unirme a la lista de espera</a>
+            <a href={onHome ? "#acceso-anticipado" : "/#acceso-anticipado"}>{CTA_LABEL}</a>
           </Button>
-          <Button asChild size="sm" className="sm:hidden">
+          <Button asChild size="sm" className="h-8 px-2 text-[11px] tracking-tight sm:hidden">
             <a href={onHome ? "#acceso-anticipado" : "/#acceso-anticipado"} onClick={() => setOpen(false)}>
-              Unirme
+              {CTA_LABEL}
             </a>
           </Button>
           <button

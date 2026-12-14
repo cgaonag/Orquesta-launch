@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 
 import { Footer } from "@/components/footer";
 import { Navbar } from "@/components/navbar";
+import { OG_IMAGE } from "@/lib/site";
 
 const RESPONSABLE = "Carlos Gaona";
 const DOMICILIO =
@@ -22,6 +23,7 @@ export const metadata: Metadata = {
     locale: "es_MX",
     type: "website",
     url: "/aviso-de-privacidad",
+    images: [OG_IMAGE],
   },
 };
 

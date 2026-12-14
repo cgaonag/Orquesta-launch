@@ -57,6 +57,19 @@ export function Footer() {
                 ),
               )}
               <a
+                href={onHome ? "#preguntas" : "/#preguntas"}
+                className="text-sm text-[#CBD5E1] hover:text-white"
+              >
+                Preguntas
+              </a>
+              <a
+                href="/privacidad"
+                aria-current={pathname === "/privacidad" ? "page" : undefined}
+                className="text-sm text-[#CBD5E1] hover:text-white"
+              >
+                Privacidad
+              </a>
+              <a
                 href="/aviso-de-privacidad"
                 aria-current={pathname === "/aviso-de-privacidad" ? "page" : undefined}
                 className="text-sm text-[#CBD5E1] hover:text-white"

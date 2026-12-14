@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { DemoApp } from "@/components/demo/demo-app";
+import { OG_IMAGE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Demo — Orquesta",
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
     locale: "es_MX",
     type: "website",
     url: "/demo",
+    images: [OG_IMAGE],
   },
 };
 

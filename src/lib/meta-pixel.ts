@@ -23,6 +23,14 @@ export function trackMetaLead(): void {
   fbq("track", "Lead");
 }
 
+/** Standard Contact event for a WhatsApp click. Does not send Lead. */
+export function trackMetaContact(): void {
+  if (!META_PIXEL_ID || typeof window === "undefined") return;
+  const fbq = (window as Window & { fbq?: MetaPixelFn }).fbq;
+  if (typeof fbq !== "function") return;
+  fbq("track", "Contact");
+}
+
 let demoViewSent = false;
 
 /**

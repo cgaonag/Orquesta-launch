@@ -148,10 +148,10 @@ export function waitlistMessage(
   }
   if (status === "updated") {
     return first
-      ? `Actualizamos tus datos, ${first}. Ya estabas en la lista. Te escribimos a ${lead.email} cuando el acceso anticipado esté listo.`
-      : `Actualizamos tus datos. Ya estabas en la lista. Te escribimos a ${lead.email} cuando el acceso anticipado esté listo.`;
+      ? `Actualizamos tus datos, ${first}. Ya estabas en la lista. Te escribimos a ${lead.email} cuando haya lugar.`
+      : `Actualizamos tus datos. Ya estabas en la lista. Te escribimos a ${lead.email} cuando haya lugar.`;
   }
   return first
-    ? `Listo, ${first}. Te escribimos a ${lead.email} cuando el acceso anticipado esté listo.`
-    : `Listo. Te escribimos a ${lead.email} cuando el acceso anticipado esté listo.`;
+    ? `Listo, ${first}. Quedaste en el acceso anticipado. Te escribimos a ${lead.email} cuando haya lugar.`
+    : `Listo. Quedaste en el acceso anticipado. Te escribimos a ${lead.email} cuando haya lugar.`;
 }
