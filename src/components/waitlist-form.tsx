@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { trackMetaLead } from "@/lib/meta-pixel";
+import { CTA_LABEL, OFFER_SHORT } from "@/lib/site";
 import {
   CARTERA_OPTIONS,
   validateWaitlist,
@@ -122,7 +123,7 @@ export function WaitlistForm({ variant }: { variant: "inline" | "full" }) {
         return;
       }
       rememberEmail(parsed.value.email);
-      trackMetaLead();
+      if ((data.status ?? "created") === "created") trackMetaLead();
       setState({
         kind: "success",
         status: data.status ?? "created",
@@ -147,9 +148,14 @@ export function WaitlistForm({ variant }: { variant: "inline" | "full" }) {
         )}
       >
         <p className="font-display text-lg font-semibold tracking-tight text-ink">
-          {state.status === "duplicate" ? "Ya estabas en la lista" : "Quedaste en la lista"}
+          {state.status === "duplicate"
+            ? "Ya estabas en la lista"
+            : state.status === "updated"
+              ? "Actualizamos tu lugar"
+              : "Quedaste en el acceso anticipado"}
         </p>
         <p className="mt-1.5 text-sm leading-6 text-ink-soft">{state.message}</p>
+        <p className="mt-3 text-sm font-semibold leading-6 text-[#92400E]">{OFFER_SHORT}</p>
         <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2">
           {variant === "inline" ? (
             <a href="#acceso-anticipado" className="text-sm font-semibold text-cobalt hover:underline">
@@ -230,7 +236,7 @@ export function WaitlistForm({ variant }: { variant: "inline" | "full" }) {
             {variant === "inline" ? (
               <Button type="submit" size="lg" disabled={submitting} className="sm:h-12">
                 {submitting ? <Spinner /> : null}
-                {submitting ? "Enviando…" : "Unirme a la lista"}
+                {submitting ? "Enviando…" : CTA_LABEL}
               </Button>
             ) : null}
           </div>
@@ -319,7 +325,7 @@ export function WaitlistForm({ variant }: { variant: "inline" | "full" }) {
             </div>
             <Button type="submit" size="lg" disabled={submitting} className="mt-1 w-full sm:w-auto">
               {submitting ? <Spinner /> : null}
-              {submitting ? "Enviando…" : "Unirme a la lista de espera"}
+              {submitting ? "Enviando…" : CTA_LABEL}
             </Button>
           </>
         ) : null}
@@ -338,12 +344,9 @@ export function WaitlistForm({ variant }: { variant: "inline" | "full" }) {
 
       <div className={cn("grid gap-2", variant === "full" ? "mt-4" : "mt-3")}>
         <p className="text-sm leading-6 text-muted">
-          Solo te escribiremos cuando el acceso anticipado esté listo. Sin spam.
-        </p>
-        <p className="text-sm leading-6 text-muted">
-          Al enviar tus datos aceptas nuestro{" "}
-          <a href="/aviso-de-privacidad" className="font-semibold text-cobalt hover:underline">
-            Aviso de privacidad
+          Solo usamos tus datos para contactarte sobre Orquesta. Sin spam.{" "}
+          <a href="/privacidad" className="font-semibold text-cobalt hover:underline">
+            Privacidad
           </a>
           .
         </p>
