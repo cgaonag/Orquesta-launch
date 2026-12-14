@@ -2,7 +2,7 @@ import { WaitlistForm } from "@/components/waitlist-form";
 
 export function WaitlistSection() {
   return (
-    <section id="acceso-anticipado" className="scroll-mt-24 bg-ice">
+    <section id="acceso-anticipado" className="scroll-mt-24 border-t border-line bg-ice">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-start lg:gap-16">
         <div className="min-w-0">
           <p className="text-sm font-semibold text-cobalt">Acceso anticipado</p>

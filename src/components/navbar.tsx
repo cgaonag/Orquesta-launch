@@ -1,17 +1,24 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 import { Logo } from "@/components/logo";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-const LINKS = [
+const LINKS: { href: string; label: string; route?: boolean }[] = [
   { href: "#que-resuelve", label: "Qué resuelve" },
   { href: "#como-funciona", label: "Cómo funciona" },
+  { href: "/demo", label: "Demo", route: true },
   { href: "#acceso-anticipado", label: "Acceso anticipado" },
 ];
+
+function hrefFor(link: (typeof LINKS)[number], onHome: boolean) {
+  if (link.route) return link.href;
+  return onHome ? link.href : `/${link.href}`;
+}
 
 export function Navbar() {
   const pathname = usePathname();
@@ -35,15 +42,26 @@ export function Navbar() {
         </a>
 
         <nav className="hidden items-center gap-8 md:flex" aria-label="Secciones">
-          {LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={onHome ? link.href : `/${link.href}`}
-              className="text-sm font-medium text-ink-soft transition-colors hover:text-ink"
-            >
-              {link.label}
-            </a>
-          ))}
+          {LINKS.map((link) => {
+            const className = "text-sm font-medium text-ink-soft transition-colors hover:text-ink";
+            if (link.route) {
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  aria-current={pathname === link.href ? "page" : undefined}
+                  className={className}
+                >
+                  {link.label}
+                </Link>
+              );
+            }
+            return (
+              <a key={link.href} href={hrefFor(link, onHome)} className={className}>
+                {link.label}
+              </a>
+            );
+          })}
         </nav>
 
         <div className="flex items-center gap-2">
@@ -79,16 +97,32 @@ export function Navbar() {
         className={cn("border-t border-line bg-white md:hidden", open ? "block" : "hidden")}
       >
         <nav className="mx-auto flex max-w-6xl flex-col px-5 py-3" aria-label="Secciones">
-          {LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={onHome ? link.href : `/${link.href}`}
-              className="rounded-lg px-2 py-3 text-base font-medium text-ink hover:bg-ice"
-              onClick={() => setOpen(false)}
-            >
-              {link.label}
-            </a>
-          ))}
+          {LINKS.map((link) => {
+            const className = "rounded-lg px-2 py-3 text-base font-medium text-ink hover:bg-ice";
+            if (link.route) {
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={className}
+                  aria-current={pathname === link.href ? "page" : undefined}
+                  onClick={() => setOpen(false)}
+                >
+                  {link.label}
+                </Link>
+              );
+            }
+            return (
+              <a
+                key={link.href}
+                href={hrefFor(link, onHome)}
+                className={className}
+                onClick={() => setOpen(false)}
+              >
+                {link.label}
+              </a>
+            );
+          })}
         </nav>
       </div>
     </header>

@@ -4,6 +4,7 @@ import { HowItWorks } from "@/components/how-it-works";
 import { Insurers } from "@/components/insurers";
 import { Navbar } from "@/components/navbar";
 import { Pillars } from "@/components/pillars";
+import { ProductDemo } from "@/components/product-demo";
 import { WaitlistSection } from "@/components/waitlist-section";
 
 export default function Home() {
@@ -21,6 +22,7 @@ export default function Home() {
         <Insurers />
         <Pillars />
         <HowItWorks />
+        <ProductDemo />
         <WaitlistSection />
       </main>
       <Footer />

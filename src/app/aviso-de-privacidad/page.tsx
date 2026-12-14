@@ -7,7 +7,7 @@ import { Navbar } from "@/components/navbar";
 const RESPONSABLE = "Carlos Gaona";
 const DOMICILIO =
   "Calle del Arco 911, Col. Bosques de Linda Vista, C.P. 66473, San Nicolás de los Garza, Nuevo León, México";
-const ACTUALIZACION = "6 de diciembre de 2026";
+const ACTUALIZACION = "13 de diciembre de 2026";
 const CONTACTO = "hola@getorquesta.com.mx";
 
 export const metadata: Metadata = {
@@ -319,10 +319,13 @@ export default function AvisoDePrivacidadPage() {
               Este sitio no instala cookies propias de analítica. Cuando está
               configurado el identificador del Píxel de Meta, cargamos el código
               base del Píxel desde connect.facebook.net. Al abrir una página,
-              ese código envía un evento de página vista (PageView). Solo si el
-              registro en la lista de espera se guarda con éxito, envía además
-              un evento de registro (Lead). No lo enviamos al hacer clic en el
-              botón, ni si la validación falla, ni si el envío no se concreta.
+              ese código envía un evento de página vista (PageView). Si abres
+              el demo del producto, envía además un evento personalizado
+              (DemoView) que solo indica que se vio esa página de ejemplo; no
+              incluye datos del formulario. Solo si el registro en la lista de
+              espera se guarda con éxito, envía además un evento de registro
+              (Lead). No lo enviamos al hacer clic en el botón, ni si la
+              validación falla, ni si el envío no se concreta.
             </p>
             <p>
               Si el identificador del Píxel no está configurado, ese código no

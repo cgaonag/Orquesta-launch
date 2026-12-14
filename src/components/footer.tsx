@@ -1,14 +1,21 @@
 "use client";
 
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 import { Logo } from "@/components/logo";
 
-const LINKS = [
+const LINKS: { href: string; label: string; route?: boolean }[] = [
   { href: "#que-resuelve", label: "Qué resuelve" },
   { href: "#como-funciona", label: "Cómo funciona" },
+  { href: "/demo", label: "Demo", route: true },
   { href: "#acceso-anticipado", label: "Acceso anticipado" },
 ];
+
+function hrefFor(link: (typeof LINKS)[number], onHome: boolean) {
+  if (link.route) return link.href;
+  return onHome ? link.href : `/${link.href}`;
+}
 
 export function Footer() {
   const pathname = usePathname();
@@ -29,15 +36,26 @@ export function Footer() {
           </div>
           <div className="flex flex-col gap-6 sm:items-end">
             <nav className="flex flex-wrap gap-x-5 gap-y-2" aria-label="Pie de página">
-              {LINKS.map((link) => (
-                <a
-                  key={link.href}
-                  href={onHome ? link.href : `/${link.href}`}
-                  className="text-sm text-[#CBD5E1] hover:text-white"
-                >
-                  {link.label}
-                </a>
-              ))}
+              {LINKS.map((link) =>
+                link.route ? (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    aria-current={pathname === link.href ? "page" : undefined}
+                    className="text-sm text-[#CBD5E1] hover:text-white"
+                  >
+                    {link.label}
+                  </Link>
+                ) : (
+                  <a
+                    key={link.href}
+                    href={hrefFor(link, onHome)}
+                    className="text-sm text-[#CBD5E1] hover:text-white"
+                  >
+                    {link.label}
+                  </a>
+                ),
+              )}
               <a
                 href="/aviso-de-privacidad"
                 aria-current={pathname === "/aviso-de-privacidad" ? "page" : undefined}
@@ -56,7 +74,7 @@ export function Footer() {
         </div>
         <div className="flex flex-col gap-2 border-t border-white/10 pt-6 text-xs leading-5 text-[#94A3B8] sm:flex-row sm:items-center sm:justify-between">
           <p>© 2026 Orquesta. Todos los derechos reservados.</p>
-          <p>Las cifras del tablero de la página de inicio son datos de ejemplo.</p>
+          <p>Las cifras del tablero y del demo son datos de ejemplo.</p>
         </div>
       </div>
     </footer>
