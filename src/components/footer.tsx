@@ -9,6 +9,7 @@ const LINKS: { href: string; label: string; route?: boolean }[] = [
   { href: "#que-resuelve", label: "Qué resuelve" },
   { href: "#como-funciona", label: "Cómo funciona" },
   { href: "/demo", label: "Demo", route: true },
+  { href: "/lo-que-viene", label: "Lo que viene", route: true },
   { href: "#acceso-anticipado", label: "Acceso anticipado" },
 ];
 

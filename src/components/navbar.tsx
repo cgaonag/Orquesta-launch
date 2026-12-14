@@ -13,6 +13,7 @@ const LINKS: { href: string; label: string; route?: boolean }[] = [
   { href: "#que-resuelve", label: "Qué resuelve" },
   { href: "#como-funciona", label: "Cómo funciona" },
   { href: "/demo", label: "Demo", route: true },
+  { href: "/lo-que-viene", label: "Lo que viene", route: true },
   { href: "#acceso-anticipado", label: "Acceso anticipado" },
 ];
 
@@ -42,7 +43,7 @@ export function Navbar() {
           <Logo className="h-6 sm:h-8" />
         </a>
 
-        <nav className="hidden items-center gap-8 md:flex" aria-label="Secciones">
+        <nav className="hidden items-center gap-5 lg:flex xl:gap-8" aria-label="Secciones">
           {LINKS.map((link) => {
             const className = "text-sm font-medium text-ink-soft transition-colors hover:text-ink";
             if (link.route) {
@@ -76,7 +77,7 @@ export function Navbar() {
           </Button>
           <button
             type="button"
-            className="inline-flex size-10 items-center justify-center rounded-lg text-ink hover:bg-ice focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt md:hidden"
+            className="inline-flex size-10 items-center justify-center rounded-lg text-ink hover:bg-ice focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt lg:hidden"
             aria-expanded={open}
             aria-controls="menu-movil"
             onClick={() => setOpen((value) => !value)}
@@ -95,7 +96,7 @@ export function Navbar() {
 
       <div
         id="menu-movil"
-        className={cn("border-t border-line bg-white md:hidden", open ? "block" : "hidden")}
+        className={cn("border-t border-line bg-white lg:hidden", open ? "block" : "hidden")}
       >
         <nav className="mx-auto flex max-w-6xl flex-col px-5 py-3" aria-label="Secciones">
           {LINKS.map((link) => {
