@@ -188,8 +188,8 @@ export function DemoApp() {
 
   return (
     <div className="min-h-screen overflow-x-clip bg-[#0B1220] text-white">
-      <a
-        href="#contenido"
+        <a
+        href="#demo"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-3 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#111827]"
       >
         Saltar al contenido
@@ -258,7 +258,7 @@ export function DemoApp() {
         </aside>
 
         <div ref={headingRef} className="min-w-0">
-          <main id="contenido" className="mx-auto w-full max-w-6xl px-4 py-5 pb-28 sm:px-6 sm:py-8 md:pb-10">
+          <main id="demo" className="mx-auto w-full max-w-6xl px-4 py-5 pb-28 sm:px-6 sm:py-8 md:pb-10">
             {vista === "mando" ? (
               <CommandCenterView
                 propuestas={propuestas}

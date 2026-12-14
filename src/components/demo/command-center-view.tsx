@@ -42,13 +42,7 @@ export function CommandCenterView({
   const revisadas = excepciones.filter((item) => item.estado === "revisada");
   const visibles = mostrarRevisadas ? excepciones : abiertas;
   const reclamoEnviado = propuestas.some((item) => item.id === "prop-axa" && item.estado === "ejecutada");
-  const orden: Record<AgentProposal["estado"], number> = {
-    pendiente: 0,
-    aprobada: 1,
-    ejecutada: 2,
-    rechazada: 3,
-  };
-  const cola = [...propuestas].sort((a, b) => orden[a.estado] - orden[b.estado]);
+  const cola = propuestas;
 
   return (
     <div className="space-y-5">
