@@ -6,7 +6,7 @@ export const CARTERA_OPTIONS = [
 ] as const;
 
 export type Cartera = (typeof CARTERA_OPTIONS)[number]["value"];
-export type WaitlistSource = "hero" | "form";
+export type WaitlistSource = "hero" | "form" | "meta_form";
 export type WaitlistStatus = "created" | "updated" | "duplicate";
 
 export type WaitlistInput = {
@@ -73,7 +73,8 @@ export function validateWaitlist(raw: unknown):
     return { ok: true, honeypot: true };
   }
 
-  const source: WaitlistSource = body.source === "hero" ? "hero" : "form";
+  const source: WaitlistSource =
+    body.source === "hero" ? "hero" : body.source === "meta_form" ? "meta_form" : "form";
   const nombre = cleanText(body.nombre);
   const email = cleanText(body.email).toLowerCase();
   const whatsappRaw = cleanText(body.whatsapp);

@@ -29,8 +29,8 @@ export const CARTERA: CarteraResumen = {
 
 export const CLIENTES: Cliente[] = [
   {
-    id: "cli-montemayor",
-    nombre: "Roberto Montemayor",
+    id: "cli-valdes",
+    nombre: "Héctor Valdés Quiroga",
     tipo: "persona",
     ciudad: "Monterrey, N.L.",
     historialPagos: "bueno",
@@ -101,15 +101,15 @@ export const CLIENTES: Cliente[] = [
 export const POLIZAS: Poliza[] = [
   {
     id: "pol-chubb",
-    numero: "AI 46004307",
-    clienteId: "cli-montemayor",
+    numero: "AI 30718452",
+    clienteId: "cli-valdes",
     aseguradora: "Chubb",
     ramo: "Gastos médicos",
     vigenciaInicio: "2026-01-01",
     vigenciaFin: "2026-12-31",
     primaNeta: 48_000,
     comisionPctSinIva: 12,
-    claveAgente: "AG-9921",
+    claveAgente: "AG-1847",
     estado: "vigente",
   },
   {
@@ -199,7 +199,7 @@ export const ENDOSOS: Endoso[] = [
     polizaId: "pol-chubb",
     numero: "Endoso 01",
     fecha: "2026-04-10",
-    descripcion: "Cambio de suma asegurada. Sustituye el recibo REC-10442.",
+    descripcion: "Cambio de suma asegurada. Sustituye el recibo REC-20442.",
     sustituyeReciboId: "rec-ch-2a",
   },
 ];
@@ -208,7 +208,7 @@ export const RECIBOS: Recibo[] = [
   {
     id: "rec-ch-1",
     polizaId: "pol-chubb",
-    numero: "REC-10441",
+    numero: "REC-20441",
     parcialidad: "1/4",
     vencimiento: "2026-01-15",
     monto: 12_000,
@@ -217,7 +217,7 @@ export const RECIBOS: Recibo[] = [
   {
     id: "rec-ch-2a",
     polizaId: "pol-chubb",
-    numero: "REC-10442",
+    numero: "REC-20442",
     parcialidad: "2/4",
     vencimiento: "2026-04-15",
     monto: 12_000,
@@ -227,7 +227,7 @@ export const RECIBOS: Recibo[] = [
   {
     id: "rec-ch-2b",
     polizaId: "pol-chubb",
-    numero: "REC-10890",
+    numero: "REC-20890",
     parcialidad: "2/4",
     vencimiento: "2026-04-15",
     monto: 12_000,
@@ -237,7 +237,7 @@ export const RECIBOS: Recibo[] = [
   {
     id: "rec-ch-3",
     polizaId: "pol-chubb",
-    numero: "REC-10891",
+    numero: "REC-20891",
     parcialidad: "3/4",
     vencimiento: "2026-07-15",
     monto: 12_000,
@@ -246,7 +246,7 @@ export const RECIBOS: Recibo[] = [
   {
     id: "rec-ch-4",
     polizaId: "pol-chubb",
-    numero: "REC-10892",
+    numero: "REC-20892",
     parcialidad: "4/4",
     vencimiento: "2026-12-20",
     monto: 12_000,
@@ -458,7 +458,7 @@ export const CAMPOS: CampoPoliza[] = [
   campo("pol-chubb", "vigencia", "Vigencia", "01 ene 2026 – 31 dic 2026", "pdf", 98),
   campo("pol-chubb", "prima", "Prima neta", "$48,000", "agente-ia", 95),
   campo("pol-chubb", "pct", "% comisión sin IVA", "12%", "humano", 100),
-  campo("pol-chubb", "clave", "Clave de agente", "AG-9921", "portal", 88),
+  campo("pol-chubb", "clave", "Clave de agente", "AG-1847", "portal", 88),
 
   campo("pol-axa", "aseguradora", "Aseguradora", "AXA", "portal", 99),
   campo("pol-axa", "vigencia", "Vigencia", "01 jun 2026 – 31 may 2027", "pdf", 97),
@@ -513,7 +513,7 @@ export const EXCEPCIONES: Excepcion[] = [
     tipo: "recibo",
     titulo: "Recibo no encontrado tras endoso",
     detalle:
-      "Chubb sigue listando REC-10442 como impago. El Endoso 01 lo sustituyó por REC-10890, que sí está pagado. No debe contarse como cartera vencida.",
+      "Chubb sigue listando REC-20442 como impago. El Endoso 01 lo sustituyó por REC-20890, que sí está pagado. No debe contarse como cartera vencida.",
     polizaId: "pol-chubb",
     agenteId: "agente-portales",
     detectadaEn: "2026-12-13T09:40:00-06:00",
@@ -629,7 +629,7 @@ export const PROPUESTAS: AgentProposal[] = [
     accionId: "enviar-recordatorios",
     titulo: "Enviar recordatorios de pago por WhatsApp",
     detalle:
-      "12 clientes con recibo por vencer en 7 días, incluido el 4/4 de Chubb AI 46004307. En este demo no sale ningún mensaje.",
+      "12 clientes con recibo por vencer en 7 días, incluido el 4/4 de Chubb AI 30718452. En este demo no sale ningún mensaje.",
     estado: "pendiente",
   },
   {
@@ -672,7 +672,7 @@ export const AGENT_RUNS: AgentRun[] = [
     agenteId: "agente-portales",
     timestamp: "2026-12-13T09:40:00-06:00",
     resumen:
-      "En Chubb AI 46004307 encontró el Endoso 01. REC-10442 quedó sustituido por REC-10890 y no debe marcarse como impago.",
+      "En Chubb AI 30718452 encontró el Endoso 01. REC-20442 quedó sustituido por REC-20890 y no debe marcarse como impago.",
   },
   {
     id: "run-map",
@@ -706,7 +706,7 @@ export const LIVE_RUNS: LiveRun[] = [
   {
     agenteId: "agente-conciliador",
     resumen:
-      "El recibo 4/4 de Chubb (REC-10892) vence el 20 de diciembre. Sigue por cobrar y no está sustituido por un endoso.",
+      "El recibo 4/4 de Chubb (REC-20892) vence el 20 de diciembre. Sigue por cobrar y no está sustituido por un endoso.",
   },
   {
     agenteId: "agente-cobranza",
@@ -715,7 +715,7 @@ export const LIVE_RUNS: LiveRun[] = [
   },
   {
     agenteId: "agente-portales",
-    resumen: "Volvió a leer la clave AG-9921 en el portal de Chubb. La confianza se queda en 88%.",
+    resumen: "Volvió a leer la clave AG-1847 en el portal de Chubb. La confianza se queda en 88%.",
   },
 ];
 
