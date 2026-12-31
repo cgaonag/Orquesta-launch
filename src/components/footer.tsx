@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+import { ConsentPreferencesButton } from "@/components/consent-preferences-button";
 import { Logo } from "@/components/logo";
 
 const LINKS: { href: string; label: string; route?: boolean }[] = [
@@ -64,19 +65,19 @@ export function Footer() {
                 Preguntas
               </a>
               <a
-                href="/privacidad"
-                aria-current={pathname === "/privacidad" ? "page" : undefined}
-                className="text-sm text-[#CBD5E1] hover:text-white"
-              >
-                Privacidad
-              </a>
-              <a
                 href="/aviso-de-privacidad"
                 aria-current={pathname === "/aviso-de-privacidad" ? "page" : undefined}
                 className="text-sm text-[#CBD5E1] hover:text-white"
               >
                 Aviso de privacidad
               </a>
+              <a
+                href="https://app.getorquesta.com.mx/privacidad"
+                className="text-sm text-[#CBD5E1] hover:text-white"
+              >
+                Aviso para usuarios de la app
+              </a>
+              <ConsentPreferencesButton />
             </nav>
             <p className="text-sm text-[#CBD5E1] sm:text-right">
               <a className="font-medium text-white hover:underline" href="mailto:hola@getorquesta.com.mx">

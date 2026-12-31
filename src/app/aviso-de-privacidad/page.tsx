@@ -5,10 +5,10 @@ import { Footer } from "@/components/footer";
 import { Navbar } from "@/components/navbar";
 import { OG_IMAGE } from "@/lib/site";
 
-const RESPONSABLE = "Carlos Gaona";
+const RESPONSABLE = "Carlos Emiliano Gaona García";
 const DOMICILIO =
   "Calle del Arco 911, Col. Bosques de Linda Vista, C.P. 66473, San Nicolás de los Garza, Nuevo León, México";
-const ACTUALIZACION = "13 de diciembre de 2026";
+const ACTUALIZACION = "31 de diciembre de 2026";
 const CONTACTO = "hola@getorquesta.com.mx";
 
 export const metadata: Metadata = {
@@ -73,8 +73,8 @@ export default function AvisoDePrivacidadPage() {
 
           <Section id="responsable" title="1. Identidad y domicilio del responsable">
             <p>
-              El responsable del tratamiento de tus datos personales es {RESPONSABLE}, con
-              domicilio en {DOMICILIO}.
+              El responsable del tratamiento de tus datos personales es {RESPONSABLE},
+              persona física, con domicilio en {DOMICILIO}.
             </p>
             <p>
               El servicio se ofrece bajo el nombre Orquesta, en el sitio
@@ -151,8 +151,10 @@ export default function AvisoDePrivacidadPage() {
               Finalidades secundarias
             </h3>
             <p>
-              No son necesarias para estar en la lista de espera. Requieren tu
-              consentimiento. Si no te opones, entenderemos que las aceptas.
+              No son necesarias para estar en la lista de espera. Las
+              comunicaciones comerciales requieren tu consentimiento: si no te
+              opones, entenderemos que las aceptas. La medición con Meta solo
+              ocurre si aceptas el Píxel.
             </p>
             <ul className="list-disc space-y-2 pl-5">
               <li>
@@ -162,16 +164,22 @@ export default function AvisoDePrivacidadPage() {
               </li>
               <li>
                 Medir, con el Píxel de Meta, si una visita que llegó desde un
-                anuncio termina en un registro. El detalle está en la sección
-                de cookies.
+                anuncio termina en un registro. El Píxel solo se carga si lo
+                aceptas. El detalle está en la sección de cookies.
               </li>
             </ul>
             <p>
-              Puedes oponerte a las finalidades secundarias sin salir de la
+              Puedes oponerte a las comunicaciones comerciales sin salir de la
               lista de espera y sin perder el correo de bienvenida. Escribe a{" "}
               <Mail /> con el asunto{" "}
               <span className="font-medium text-ink">Oposición a finalidades secundarias</span>
               . Indica el correo con el que te registraste. Con eso basta.
+            </p>
+            <p>
+              La medición con el Píxel de Meta no se activa por el solo hecho
+              de no oponerte. Hace falta que la aceptes en el aviso de cookies
+              del sitio. Puedes rechazarla ahí mismo o cambiar tu elección
+              después, desde el pie de página, con el botón Cookies.
             </p>
           </Section>
 
@@ -206,8 +214,9 @@ export default function AvisoDePrivacidadPage() {
               </li>
               <li>
                 <span className="font-medium text-ink">Resend.</span> Envía el
-                correo de bienvenida a la dirección que nos das. El remitente es
-                Orquesta &lt;{CONTACTO}&gt;.
+                correo de bienvenida a la dirección que nos das y, por cada
+                registro, una notificación interna al responsable. El remitente
+                del correo de bienvenida es Orquesta &lt;{CONTACTO}&gt;.
               </li>
               <li>
                 <span className="font-medium text-ink">Vercel.</span> Aloja el
@@ -216,26 +225,30 @@ export default function AvisoDePrivacidadPage() {
               </li>
             </ul>
             <p>
-              Además, si el Píxel de Meta está activo, transferimos datos
+              Además, si aceptas el Píxel de Meta, transferimos datos
               técnicos de medición publicitaria a{" "}
               <span className="font-medium text-ink">Meta</span> (Facebook e
               Instagram). Esa transferencia puede incluir un identificador de
               navegador, la página visitada, la referencia del anuncio y el
-              hecho de que viste la página o completaste un registro. No
-              enviamos a Meta el contenido del formulario: ni tu nombre, ni tu
-              correo, ni tu WhatsApp, ni el CRM, ni el tamaño de cartera.
+              hecho de que viste una página, abriste el demo, viste la página
+              «Lo que viene», hiciste clic en WhatsApp o completaste un
+              registro. No enviamos a Meta el contenido del formulario: ni tu
+              nombre, ni tu correo, ni tu WhatsApp, ni el CRM, ni el tamaño de
+              cartera. Antes de que aceptes, el sitio no carga el Píxel y no
+              envía ningún evento a Meta.
             </p>
             <p>
               <span className="font-medium text-ink">Cláusula de transferencia.</span>{" "}
               Al enviar el formulario aceptas que los encargados anteriores
-              traten tus datos para las finalidades de este aviso y, cuando el
-              Píxel está activo, que Meta reciba los datos técnicos de medición
-              descritos aquí. Si no aceptas la transferencia a Meta, desactiva
-              el Píxel con las opciones de la sección de cookies antes de usar
-              el sitio, o escribe antes a <Mail /> con el asunto{" "}
+              traten tus datos para las finalidades de este aviso. La
+              transferencia a Meta solo ocurre si aceptas el Píxel en el aviso
+              de cookies. Si no lo aceptas, o si luego lo rechazas desde el
+              pie de página, no se carga el Píxel y no se envían eventos. También
+              puedes escribir a <Mail /> con el asunto{" "}
               <span className="font-medium text-ink">No acepto la transferencia a Meta</span>
               . Los encargos a Google, Resend y Vercel son necesarios para
-              guardar tu registro, enviarte el correo y operar el sitio.
+              guardar tu registro, enviarte el correo de bienvenida, avisarnos
+              del registro y operar el sitio.
             </p>
             <p>No vendemos tus datos personales.</p>
           </Section>
@@ -244,7 +257,8 @@ export default function AvisoDePrivacidadPage() {
             <p>
               Puedes solicitar acceso, rectificación, cancelación u oposición
               (derechos ARCO) y revocar tu consentimiento en cualquier momento.
-              El medio es el correo <Mail />.
+              El medio es el correo <Mail />. Ese mismo correo atiende las
+              solicitudes para limitar el uso o la divulgación de tus datos.
             </p>
             <p>La solicitud debe incluir:</p>
             <ul className="list-disc space-y-2 pl-5">
@@ -318,20 +332,50 @@ export default function AvisoDePrivacidadPage() {
 
           <Section id="cookies" title="7. Cookies y tecnologías similares">
             <p>
-              Este sitio no instala cookies propias de analítica. Cuando está
-              configurado el identificador del Píxel de Meta, cargamos el código
-              base del Píxel desde connect.facebook.net. Al abrir una página,
-              ese código envía un evento de página vista (PageView). Si abres
-              el demo del producto, envía además un evento personalizado
-              (DemoView) que solo indica que se vio esa página de ejemplo; no
-              incluye datos del formulario. Solo si el registro en la lista de
-              espera se guarda con éxito, envía además un evento de registro
-              (Lead). No lo enviamos al hacer clic en el botón, ni si la
-              validación falla, ni si el envío no se concreta.
+              Este sitio no instala cookies propias de analítica. Guarda en tu
+              navegador la elección que hagas sobre el Píxel de Meta, para no
+              volver a preguntarte en cada visita. Esa elección no se envía a
+              Meta.
             </p>
             <p>
+              El Píxel de Meta no se carga al abrir el sitio. Primero ves un
+              aviso con dos botones del mismo peso: Aceptar y Rechazar. Hasta
+              que aceptes, no se pide el código de connect.facebook.net y no se
+              envía ningún evento a Meta. Si rechazas, el sitio sigue
+              funcionando, incluido el formulario de la lista de espera.
+            </p>
+            <p>
+              Si aceptas, cargamos el código base del Píxel y se envían estos
+              eventos, y solo estos:
+            </p>
+            <ul className="list-disc space-y-2 pl-5">
+              <li>
+                <span className="font-medium text-ink">PageView.</span> Al
+                abrir una página, después de aceptar.
+              </li>
+              <li>
+                <span className="font-medium text-ink">DemoView.</span> Evento
+                personalizado al abrir el demo del producto. Solo indica que se
+                vio esa página de ejemplo. No incluye datos del formulario.
+              </li>
+              <li>
+                <span className="font-medium text-ink">ViewContent.</span> Al
+                abrir la página «Lo que viene».
+              </li>
+              <li>
+                <span className="font-medium text-ink">Contact.</span> Al hacer
+                clic en el enlace de WhatsApp.
+              </li>
+              <li>
+                <span className="font-medium text-ink">Lead.</span> Solo si el
+                registro en la lista de espera se guarda con éxito. No lo
+                enviamos al hacer clic en el botón, ni si la validación falla,
+                ni si el envío no se concreta.
+              </li>
+            </ul>
+            <p>
               Si el identificador del Píxel no está configurado, ese código no
-              se carga y no se envía nada a Meta.
+              se carga y no se envía nada a Meta, aunque hayas aceptado.
             </p>
             <p>
               Cuando el Píxel está activo, puede guardar en tu navegador cookies
@@ -341,12 +385,20 @@ export default function AvisoDePrivacidadPage() {
               relacionar la visita con un anuncio. Esos identificadores sirven
               para medir anuncios. No sustituyen los datos del formulario.
             </p>
-            <p>Puedes desactivar el Píxel de estas formas:</p>
+            <p>Puedes retirar el consentimiento y desactivar el Píxel así:</p>
             <ul className="list-disc space-y-2 pl-5">
               <li>
-                En tu navegador, bloquea las cookies de terceros, o borra las
+                En el pie de página, pulsa Cookies y elige Rechazar. A partir
+                de ese momento el sitio deja de cargar el Píxel y de enviar
+                eventos. La revocación no deshace mediciones que Meta ya haya
+                recibido mientras el Píxel estaba aceptado.
+              </li>
+              <li>
+                En tu navegador, borra los datos de este sitio, incluidas las
                 cookies <code className="font-mono text-[13px] text-ink">_fbp</code> y{" "}
-                <code className="font-mono text-[13px] text-ink">_fbc</code>.
+                <code className="font-mono text-[13px] text-ink">_fbc</code> y
+                la elección guardada. Al volver a entrar, el aviso te
+                preguntará de nuevo.
               </li>
               <li>
                 En Meta, limita el uso de tu actividad en{" "}
@@ -371,10 +423,11 @@ export default function AvisoDePrivacidadPage() {
               </li>
             </ul>
             <p>
-              Desactivar el Píxel no impide enviar el formulario ni permanecer
-              en la lista de espera. Si además no quieres que usemos tu registro
-              para medir anuncios o para otras finalidades secundarias, usa la
-              oposición descrita en la sección de finalidades.
+              Rechazar o retirar el Píxel no impide enviar el formulario ni
+              permanecer en la lista de espera. Si además no quieres recibir
+              comunicaciones comerciales, usa la oposición descrita en la
+              sección de finalidades. Para limitar el uso de tus datos, escribe
+              a <Mail />.
             </p>
           </Section>
 
@@ -411,9 +464,11 @@ export default function AvisoDePrivacidadPage() {
             <p className="mt-3 text-base leading-7 text-ink-soft">
               Al enviar tus datos en el formulario de la lista de espera
               confirmas que pudiste consultar este aviso y aceptas el
-              tratamiento para las finalidades primarias. Las finalidades
-              secundarias y la transferencia a Meta quedan cubiertas salvo que
-              te opongas o las rechaces por los medios de este aviso.
+              tratamiento para las finalidades primarias. Las comunicaciones
+              comerciales quedan cubiertas salvo que te opongas por los medios
+              de este aviso. La transferencia a Meta solo ocurre si aceptas el
+              Píxel en el aviso de cookies; puedes rechazarla o retirarla
+              después desde el pie de página.
             </p>
           </section>
         </article>
