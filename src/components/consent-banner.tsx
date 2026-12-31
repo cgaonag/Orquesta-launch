@@ -26,6 +26,11 @@ export function ConsentBanner() {
     return () => window.removeEventListener(META_CONSENT_OPEN_EVENT, onOpen);
   }, []);
 
+  useEffect(() => {
+    document.body.classList.toggle("consent-banner-open", visible);
+    return () => document.body.classList.remove("consent-banner-open");
+  }, [visible]);
+
   function choose(next: MetaConsent) {
     const previous = readMetaConsent();
     writeMetaConsent(next);

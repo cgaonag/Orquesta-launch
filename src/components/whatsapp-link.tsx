@@ -34,7 +34,7 @@ export function WhatsAppFloat() {
   return (
     <WhatsAppLink
       className={cn(
-        "fixed z-50 flex size-12 items-center justify-center rounded-full bg-[#128C7E] text-white shadow-[0_12px_30px_-12px_rgba(17,24,39,0.7)] transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#111827] sm:size-14",
+        "whatsapp-float fixed z-[70] flex size-12 items-center justify-center rounded-full bg-[#128C7E] text-white shadow-[0_12px_30px_-12px_rgba(17,24,39,0.7)] transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#111827] sm:size-14",
         onDemo ? "bottom-24 right-4 md:bottom-6" : "bottom-3 right-3 sm:bottom-4 sm:right-4",
       )}
     >
