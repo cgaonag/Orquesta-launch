@@ -345,8 +345,8 @@ export function WaitlistForm({ variant }: { variant: "inline" | "full" }) {
       <div className={cn("grid gap-2", variant === "full" ? "mt-4" : "mt-3")}>
         <p className="text-sm leading-6 text-muted">
           Solo usamos tus datos para contactarte sobre Orquesta. Sin spam.{" "}
-          <a href="/privacidad" className="font-semibold text-cobalt hover:underline">
-            Privacidad
+          <a href="/aviso-de-privacidad" className="font-semibold text-cobalt hover:underline">
+            Aviso de privacidad
           </a>
           .
         </p>

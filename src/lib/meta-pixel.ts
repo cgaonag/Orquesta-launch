@@ -1,7 +1,10 @@
+import { hasMetaConsent } from "@/lib/consent";
+
 /**
  * Single configuration point for the Meta Pixel.
  * NEXT_PUBLIC_META_PIXEL_ID overrides the default when it is a numeric ID.
  * Next.js inlines that public variable at build time, so a change needs a new deploy.
+ * The pixel itself loads only after the visitor accepts it.
  */
 const DEFAULT_META_PIXEL_ID = "1153631647429153";
 
@@ -16,18 +19,22 @@ type MetaPixelFn = ((...args: unknown[]) => void) & {
   queue?: unknown[];
 };
 
-export function trackMetaLead(): void {
-  if (!META_PIXEL_ID || typeof window === "undefined") return;
+function getFbq(): MetaPixelFn | null {
+  if (!META_PIXEL_ID || typeof window === "undefined" || !hasMetaConsent()) return null;
   const fbq = (window as Window & { fbq?: MetaPixelFn }).fbq;
-  if (typeof fbq !== "function") return;
+  return typeof fbq === "function" ? fbq : null;
+}
+
+export function trackMetaLead(): void {
+  const fbq = getFbq();
+  if (!fbq) return;
   fbq("track", "Lead");
 }
 
 /** Standard Contact event for a WhatsApp click. Does not send Lead. */
 export function trackMetaContact(): void {
-  if (!META_PIXEL_ID || typeof window === "undefined") return;
-  const fbq = (window as Window & { fbq?: MetaPixelFn }).fbq;
-  if (typeof fbq !== "function") return;
+  const fbq = getFbq();
+  if (!fbq) return;
   fbq("track", "Contact");
 }
 
@@ -38,15 +45,17 @@ let visionViewSent = false;
  * Does not send Lead.
  */
 export function trackMetaViewContent(): () => void {
-  if (!META_PIXEL_ID || typeof window === "undefined" || visionViewSent) return () => {};
+  if (!META_PIXEL_ID || typeof window === "undefined" || !hasMetaConsent() || visionViewSent) {
+    return () => {};
+  }
 
   let cancelled = false;
   const started = Date.now();
 
   const tick = () => {
     if (cancelled || visionViewSent) return;
-    const fbq = (window as Window & { fbq?: MetaPixelFn }).fbq;
-    if (typeof fbq === "function") {
+    const fbq = getFbq();
+    if (fbq) {
       visionViewSent = true;
       fbq("track", "ViewContent", {
         content_name: "Lo que viene",
@@ -71,15 +80,17 @@ let demoViewSent = false;
  * Returns a cancel function for the retry loop.
  */
 export function trackMetaDemoView(): () => void {
-  if (!META_PIXEL_ID || typeof window === "undefined" || demoViewSent) return () => {};
+  if (!META_PIXEL_ID || typeof window === "undefined" || !hasMetaConsent() || demoViewSent) {
+    return () => {};
+  }
 
   let cancelled = false;
   const started = Date.now();
 
   const tick = () => {
     if (cancelled || demoViewSent) return;
-    const fbq = (window as Window & { fbq?: MetaPixelFn }).fbq;
-    if (typeof fbq === "function") {
+    const fbq = getFbq();
+    if (fbq) {
       demoViewSent = true;
       fbq("trackCustom", "DemoView", {
         content_name: "Demo Orquesta",

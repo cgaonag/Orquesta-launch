@@ -13,7 +13,7 @@ const FAQ = [
   },
   {
     q: "¿Mis datos están seguros?",
-    a: "Solo usamos los datos del formulario para contactarte sobre Orquesta. No los vendemos. El detalle está en el aviso de privacidad, marcado como borrador hasta la revisión final.",
+    a: "Solo usamos los datos del formulario para contactarte sobre Orquesta. No los vendemos. El detalle está en el aviso de privacidad.",
   },
 ];
 

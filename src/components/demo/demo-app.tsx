@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 
 import { AgentsView } from "@/components/demo/agents-view";
@@ -10,6 +10,7 @@ import { PolicyView } from "@/components/demo/policy-view";
 import { Logo } from "@/components/logo";
 import { ACCIONES, AGENT_RUNS, CARTERA, EXCEPCIONES, LIVE_RUNS, PROPUESTAS } from "@/lib/demo/data";
 import { NIVEL_LABEL } from "@/lib/demo/format";
+import { readMetaConsent, subscribeMetaConsent } from "@/lib/consent";
 import { trackMetaDemoView } from "@/lib/meta-pixel";
 import { CTA_LABEL } from "@/lib/site";
 import type { AgentProposal, AgentRun, Excepcion, NivelAutonomia } from "@/lib/demo/types";
@@ -53,7 +54,12 @@ export function DemoApp() {
     autonomiaRef.current = autonomia;
   }, [autonomia]);
 
-  useEffect(() => trackMetaDemoView(), []);
+  const metaConsent = useSyncExternalStore(subscribeMetaConsent, readMetaConsent, () => null);
+
+  useEffect(() => {
+    if (metaConsent !== "accepted") return;
+    return trackMetaDemoView();
+  }, [metaConsent]);
 
   useEffect(() => {
     const body = document.body;

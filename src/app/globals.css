@@ -58,6 +58,24 @@ h3 {
   animation: rise 180ms ease-out;
 }
 
+body.consent-banner-open {
+  padding-bottom: 13rem;
+}
+
+body.consent-banner-open .whatsapp-float {
+  bottom: 13.5rem;
+}
+
+@media (min-width: 640px) {
+  body.consent-banner-open {
+    padding-bottom: 11rem;
+  }
+
+  body.consent-banner-open .whatsapp-float {
+    bottom: 11.5rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .rise {
     animation: none;

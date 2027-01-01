@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 
+import { ConsentBanner } from "@/components/consent-banner";
 import { MetaPixel } from "@/components/meta-pixel";
 import { WhatsAppFloat } from "@/components/whatsapp-link";
 import { HERO_SUBTITLE, HERO_TITLE, OG_IMAGE, OFFER_SHORT, SITE_URL } from "@/lib/site";
@@ -70,6 +71,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full bg-white font-sans text-ink">
         {children}
         <WhatsAppFloat />
+        <ConsentBanner />
         <MetaPixel />
       </body>
     </html>
